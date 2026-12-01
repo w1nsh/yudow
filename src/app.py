@@ -1,13 +1,11 @@
 from pathlib import Path
-import time
 
 from src.config.parser import ConfigParser
 from src.config.writer import ConfigWriter
 
 from src.yummy.parser import YummyParser
 from src.yummy.response.parser import ResponseParser
-from src.yummy.response.filenames import ReponseFilenames
-from src.yummy.response.lifetimer import ResponseLifetimer
+from src.yummy.response.filenames import ResponseFilenames
 
 from src.yummy.dubbing_stats import DubbingStats
 
@@ -47,74 +45,41 @@ class YuDow:
 			encoding=self._encoding,
 			rdir=self._rdir,
 		)
-		self._rl = ResponseLifetimer(
-			rdir=self._rdir,
-		)
 
 
 	def search_anime(
 		self,
 		query: str,
-		limit: int = 1,
+		limit: int,
 	) -> list[tuple[str, int]]:
+		method = ResponseFilenames.SEARCH
 		self._yp.search(
-			filename=ReponseFilenames.SEARCH,
+			filename=method,
 			query=query,
 			limit=limit,
 		)
-		return self._yrp.get_animes()
+		return self._yrp.get_animes(
+			filename=method,
+		)
 
 
 	def load_anime(
 		self,
 		anime_id: int,
+		metadata: bool,
 	) -> None:
-		method = ReponseFilenames.GET_ANIME
-		if self._rl.timestamp_is_exists(
+		method = ResponseFilenames.GET_ANIME
+		self._yp.get_anime(
 			filename=method,
-		):
-			timestamp = self._rl.load(
+			anime_id=anime_id,
+		)
+		if metadata:
+			self._anime_metadata = self._yrp.load_anime_metadata(
 				filename=method,
 			)
-			if not self._rl.timestamp_is_valid(
-				timestamp=timestamp,
-			):
-				for _ in range(self._config.max_retries):
-					try:
-						self._yp.get_anime(
-							filename=method,
-							anime_id=anime_id,
-						)
-					except Exception:
-						pass
-					else:
-						break
-					time.sleep(1.5)
-				self._rl.write(
-					timestamp=self._rl.timestamp(
-						filename=method,
-					),
-				)
-		else:
-			for _ in range(self._config.max_retries):
-				try:
-					self._yp.get_anime(
-						filename=method,
-						anime_id=anime_id,
-					)
-				except Exception:
-					pass
-				else:
-					break
-				time.sleep(1.5)
-			self._rl.write(
-				timestamp=self._rl.timestamp(
-					filename=method,
-				),
-			)
-		if self._config.metadata:
-			self._anime_metadata = self._yrp.load_anime_metadata()
-		self._anime_data = self._yrp.load_anime_data()
+		self._anime_data = self._yrp.load_anime_data(
+			filename=method,
+		)
 
 
 	def load_dubbings_stats(
@@ -124,6 +89,7 @@ class YuDow:
 		if anime_id:
 			self.load_anime(
 				anime_id=anime_id,
+				metadata=False,
 			)
 		dubbing_stats = []
 		for ep_data in self._anime_data:

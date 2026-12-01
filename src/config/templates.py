@@ -5,3 +5,5 @@ from dataclasses import dataclass
 class TemplatesConfig:
 	episodes: str
 	metadata: str
+	dubbings: str
+	dir: str

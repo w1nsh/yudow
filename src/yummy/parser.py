@@ -3,7 +3,7 @@ from typing import Any
 import requests
 import json
 
-from src.yummy.response.filenames import ReponseFilenames
+from src.yummy.response.filenames import ResponseFilenames
 
 
 class YummyParser:
@@ -12,7 +12,7 @@ class YummyParser:
 	def __init__(
 		self,
 		rdir: Path,
-		encoding: str = 'utf-8',
+		encoding: str,
 	) -> None:
 		self._encoding = encoding
 		self._rdir = rdir
@@ -43,7 +43,7 @@ class YummyParser:
 	
 	def search(
 		self,
-		filename: ReponseFilenames,
+		filename: ResponseFilenames,
 		query: str,
 		limit: int,
 		offset: int = 0,
@@ -66,7 +66,7 @@ class YummyParser:
 
 	def get_anime(
 		self,
-		filename: ReponseFilenames,
+		filename: ResponseFilenames,
 		anime_id: int,
 		need_videos: bool = True,
 	) -> None:

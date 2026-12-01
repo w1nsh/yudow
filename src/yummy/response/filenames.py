@@ -1,7 +1,7 @@
 from enum import Enum
 
 
-class ReponseFilenames(Enum):
+class ResponseFilenames(Enum):
 	"""
 	Response filenames from YummyParser method names.
 	"""

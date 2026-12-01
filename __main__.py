@@ -1,16 +1,26 @@
 from pathlib import Path
 
-from src.app import YuDow
+from src.cli import CliApp
+
 
 BASE_DIR = Path(__file__).parent
 ENCODING = 'utf-8'
 
-yudow = YuDow(
-	BASE_DIR,
-	ENCODING,
-)
+# URL = "https://player.aksor.tv/video/db83de7eed0e1b538994407399d24fc6"
 
-yudow.load_anime(357)
-lds =  yudow._config
-lds_path = Path(__file__).parent / 'tests' / 'del_url_to_boolean.txt'
-lds_path.write_text(str(lds), encoding=ENCODING)
+# ad = AksorDownloader(
+# 	odir=BASE_DIR / 'tests',
+# )
+
+# ad.download(
+# 	URL,
+# 	'dnld_tst',
+# 	'mp4'
+# )
+
+yudow = CliApp(
+	base_dir=BASE_DIR,
+	encoding=ENCODING,
+)
+yudow.setup()
+yudow.main()

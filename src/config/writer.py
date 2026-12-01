@@ -7,7 +7,7 @@ class ConfigWriter:
 	def __init__(
 		self,
 		cdir: Path,
-		encoding: str = 'utf-8',
+		encoding: str,
 	) -> None:
 		self._cdir = cdir
 		self._encoding = encoding
@@ -20,11 +20,11 @@ class ConfigWriter:
 	) -> None:
 		config_toml = (
 			f'output_dir = \"{config.output_dir}\"\n'
-			f'max_retries = {config.max_retries}\n'
-			f'metadata = {config.metadata}\n\n'
 			'[templates]'
 			f'episodes = \"{config.templates.episodes}\"\n'
+			f'dubbings = \"{config.templates.dubbings}\"\n'
 			f'metadata = \"{config.templates.metadata}\"\n'
+			f'dir = \"{config.templates.dir}\"\n'
 		)
 		(self._cdir / filename).write_text(
 			data=config_toml,

@@ -10,7 +10,7 @@ class ConfigParser:
 		self,
 		cdir: Path,
 		odir: Path,
-		encoding: str = 'utf-8',
+		encoding: str,
 	) -> None:
 		self._cdir = cdir
 		self._odir = odir
@@ -31,18 +31,18 @@ class ConfigParser:
 			config_toml = dict()
 		
 		output_dir = Path(config_toml.get('output_dir', str(self._odir)))
-		max_retries = config_toml.get('max_retries', 3)
-		metadata = config_toml.get('metadata', True)
 		templates = config_toml.get('templates', dict())
 		templates_episodes = templates.get('episodes', 'ep{episode_number}')
+		templates_dubbings = templates.get('dubbings', 'avaliable dubbings: {anime_title}')
 		templates_metadata = templates.get('metadata', '{anime_title}')
+		templates_dir = templates.get('dir', '{anime_title}')
 		
 		return Config(
 			output_dir=output_dir,
-			max_retries=max_retries,
-			metadata=metadata,
 			templates=TemplatesConfig(
 				episodes=templates_episodes,
 				metadata=templates_metadata,
+				dubbings=templates_dubbings,
+				dir=templates_dir,
 			),
 		)

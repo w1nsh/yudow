@@ -9,8 +9,6 @@ from src.yummy.player_data import PlayerData
 from src.yummy.anime_metadata import AnimeMetadata
 from src.yummy.season_metadata import SeasonMetadata
 
-from src.yummy.response.filenames import ResponseFilenames
-
 
 class ResponseParser:
 	def __init__(
@@ -24,7 +22,7 @@ class ResponseParser:
 
 	def get_animes(
 		self,
-		filename: ResponseFilenames,
+		filename: str,
 	) -> list[tuple[str, int]]:
 		animes = []
 		json_data = self._read_json(
@@ -42,7 +40,7 @@ class ResponseParser:
 
 	def load_anime_data(
 		self,
-		filename: ResponseFilenames,
+		filename: str,
 	) -> list[EpisodeData]:
 		json_data = self._read_json(
 			file=self._rdir / f'{filename}.json',
@@ -97,7 +95,7 @@ class ResponseParser:
 
 	def load_anime_metadata(
 		self,
-		filename: ResponseFilenames,
+		filename: str,
 	) -> AnimeMetadata:
 		json_data = self._read_json(
 			file=self._rdir / f'{filename}.json',

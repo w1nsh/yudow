@@ -3,8 +3,6 @@ from typing import Any
 import requests
 import json
 
-from src.yummy.response.filenames import ResponseFilenames
-
 
 class YummyParser:
 	_BASE_URL = 'https://api.yani.tv'
@@ -43,7 +41,7 @@ class YummyParser:
 	
 	def search(
 		self,
-		filename: ResponseFilenames,
+		filename: str,
 		query: str,
 		limit: int,
 		offset: int = 0,
@@ -60,13 +58,13 @@ class YummyParser:
 		)
 		self.write(
 			response=response,
-			response_file=self._rdir / f"{filename.value}.json",
+			response_file=self._rdir / f"{filename}.json",
 		)
 
 
 	def get_anime(
 		self,
-		filename: ResponseFilenames,
+		filename: str,
 		anime_id: int,
 		need_videos: bool = True,
 	) -> None:
@@ -81,7 +79,7 @@ class YummyParser:
 		)
 		self.write(
 			response=response,
-			response_file=self._rdir / f'{filename.value}.json',
+			response_file=self._rdir / f'{filename}.json',
 		)
 
 

@@ -9,6 +9,8 @@ from src.yummy.response.filenames import ResponseFilenames
 
 from src.yummy.dubbing_stats import DubbingStats
 
+from src.downloader.aksor import AksorDownloader
+
 
 class YuDow:
 	BASE_RDIR_ENDPOINT = 'responses'
@@ -45,6 +47,9 @@ class YuDow:
 			encoding=self._encoding,
 			rdir=self._rdir,
 		)
+		self._ad = AksorDownloader(
+			odir=self._odir,
+		)
 
 
 	def search_anime(
@@ -54,12 +59,12 @@ class YuDow:
 	) -> list[tuple[str, int]]:
 		method = ResponseFilenames.SEARCH
 		self._yp.search(
-			filename=method,
+			filename=method.value,
 			query=query,
 			limit=limit,
 		)
 		return self._yrp.get_animes(
-			filename=method,
+			filename=method.value,
 		)
 
 
@@ -70,15 +75,15 @@ class YuDow:
 	) -> None:
 		method = ResponseFilenames.GET_ANIME
 		self._yp.get_anime(
-			filename=method,
+			filename=method.value,
 			anime_id=anime_id,
 		)
 		if metadata:
 			self._anime_metadata = self._yrp.load_anime_metadata(
-				filename=method,
+				filename=method.value,
 			)
 		self._anime_data = self._yrp.load_anime_data(
-			filename=method,
+			filename=method.value,
 		)
 
 

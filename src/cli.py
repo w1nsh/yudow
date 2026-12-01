@@ -23,8 +23,13 @@ class CliApp:
 		args: argparse.Namespace,
 	) -> None:
 		query = getattr(args, 'query')
-		count = getattr(args, 'count')
-		print(f'search argprase query: {query}; count: {count}')
+		limit = getattr(args, 'limit')
+		animes = self._yudow.search_anime(
+			query=query,
+			limit=limit,
+		)
+		for i in animes:
+			print(f'{i[0]}: {i[1]}')
 
 
 	def dubbings_argparse(
@@ -90,11 +95,11 @@ class CliApp:
 			help='query help',
 		)
 		parser_search.add_argument(
-			'-c',
-			'--count',
+			'-l',
+			'--limit',
 			type=int,
 			default=5,
-			help='count help',
+			help='limit help',
 		)
 
 		# dubbings args

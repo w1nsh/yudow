@@ -13,6 +13,10 @@ from src.downloader.aksor import AksorDownloader
 
 
 class YuDow:
+	PLACEHOLDERS = [
+		'{ANIME_TITLE}',
+		'{EPISODE_NUMBER}',
+	]
 	BASE_RDIR_ENDPOINT = 'responses'
 	BASE_CDIR_ENDPOINT = 'config'
 	BASE_ODIR_ENDPOINT = 'downloaded'
@@ -21,34 +25,33 @@ class YuDow:
 	def __init__(
 		self,
 		base_dir: Path,
+		file_extension: str,
 		encoding: str,
 	) -> None:
-		self._rdir = base_dir / self.BASE_RDIR_ENDPOINT
-		self._cdir = base_dir / self.BASE_CDIR_ENDPOINT
-		self._odir = base_dir / self.BASE_ODIR_ENDPOINT
+		self._base_rdir = base_dir / self.BASE_RDIR_ENDPOINT
+		self._base_cdir = base_dir / self.BASE_CDIR_ENDPOINT
+		self._base_odir = base_dir / self.BASE_ODIR_ENDPOINT
+		self._file_extension = file_extension
 		self._encoding = encoding
 
 		self._cp = ConfigParser(
-			cdir=self._cdir,
-			odir=self._odir,
+			cdir=self._base_cdir,
+			base_odir=self._base_odir,
 			encoding=self._encoding,
 		)
 		self._cw = ConfigWriter(
-			cdir=self._cdir,
+			cdir=self._base_cdir,
 			encoding=self._encoding,
 		)
 		self._config = self._cp.config(self.CONFIG_FILENAME)
 
 		self._yp = YummyParser(
 			encoding=self._encoding,
-			rdir=self._rdir,
+			rdir=self._base_rdir,
 		)
 		self._yrp = ResponseParser(
 			encoding=self._encoding,
-			rdir=self._rdir,
-		)
-		self._ad = AksorDownloader(
-			odir=self._odir,
+			rdir=self._base_rdir,
 		)
 
 
@@ -117,3 +120,78 @@ class YuDow:
 							dubbing.episode_list[ep_data.number] = True
 							break
 		return dubbing_stats
+
+
+	def download_anime(
+		self,
+		dubbing: str,
+		player: str,
+		start_episode: str | None = None,
+		end_episode: str | None = None,
+	) -> None:
+		ad = AksorDownloader(
+			odir=self._odir,
+			file_extension=self._file_extension,
+		)
+		range_started = False
+		range_ended = False
+		for ep in self._anime_data:
+			if start_episode and start_episode == ep.number:
+				range_started = True
+			if range_started and not range_ended:
+				for dub in ep.dubbings:
+					if self._norm_str(dub.name) == self._norm_str(dubbing):
+						for pl in dub.players:
+							if self._norm_str(pl.name) == self._norm_str(player):
+								filename = self._replace_placeholder(
+									string=self._config.templates.episodes,
+									anime_title=self._anime_metadata.title,
+									episode_number=ep.number,
+								)
+								ad.download(
+									ep_url=pl.url,
+									filename=filename,
+									extension=self._file_extension,
+								)
+			if range_ended:
+				break
+			if end_episode and end_episode == ep.number:
+				range_ended = True
+
+
+	def download_metadata(
+		self,
+	) -> None:
+		...
+
+
+	def init_download(
+		self,
+	) -> None:
+		self._odir = self._config.output_dir / self._anime_metadata.title
+		self._odir.mkdir(parents=True, exist_ok=True)
+
+
+	def _norm_str(
+		self,
+		string: str,
+	) -> str:
+		return ''.join(string.lower().split())
+
+
+	def _replace_placeholder(
+		self,
+		string: str,
+		anime_title: str | None = None,
+		episode_number: str | None = None,
+	) -> str:
+		# обработка случая когда при вызове из download_anime() аниме тайтла нема, то есть метадата не загружена -> указать на необходимость флага -m
+		for placeholder in self.PLACEHOLDERS:
+			match placeholder:
+				case '{ANIME_TITLE}':
+					if anime_title:
+						string = string.replace(placeholder, anime_title)
+				case '{EPISODE_NUMBER}':
+					if episode_number:
+						string = string.replace(placeholder, episode_number)
+		return string

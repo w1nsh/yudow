@@ -9,11 +9,11 @@ class ConfigParser:
 	def __init__(
 		self,
 		cdir: Path,
-		odir: Path,
+		base_odir: Path,
 		encoding: str,
 	) -> None:
 		self._cdir = cdir
-		self._odir = odir
+		self._base_odir = base_odir
 		self._encoding = encoding
 
 
@@ -30,12 +30,12 @@ class ConfigParser:
 		except Exception:
 			config_toml = dict()
 		
-		output_dir = Path(config_toml.get('output_dir', str(self._odir)))
+		output_dir = Path(config_toml.get('output_dir', str(self._base_odir)))
 		templates = config_toml.get('templates', dict())
-		templates_episodes = templates.get('episodes', 'ep{episode_number}')
-		templates_dubbings = templates.get('dubbings', 'avaliable dubbings: {anime_title}')
-		templates_metadata = templates.get('metadata', '{anime_title}')
-		templates_dir = templates.get('dir', '{anime_title}')
+		templates_episodes = templates.get('episodes', 'ep{EPISODE_NUMBER} - {QUALITY}')
+		templates_dubbings = templates.get('dubbings', 'avaliable dubbings: {ANIME_TITLE}')
+		templates_metadata = templates.get('metadata', '{ANIME_TITLE}')
+		templates_dir = templates.get('dir', '{ANIME_TITLE}')
 		
 		return Config(
 			output_dir=output_dir,

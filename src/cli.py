@@ -8,12 +8,15 @@ class CliApp:
 	def __init__(
 		self,
 		base_dir: Path,
+		file_extension: str,
 		encoding: str,
 	) -> None:
 		self._base_dir = base_dir
+		self._file_extension = file_extension
 		self._encoding = encoding
 		self._yudow = YuDow(
 			base_dir=self._base_dir,
+			file_extension=self._file_extension,
 			encoding=self._encoding,
 		)
 	
@@ -28,6 +31,7 @@ class CliApp:
 			query=query,
 			limit=limit,
 		)
+		# display logic
 		for i in animes:
 			print(f'{i[0]}: {i[1]}')
 
@@ -43,7 +47,26 @@ class CliApp:
 		self,
 		args: argparse.Namespace,
 	) -> None:
-		...
+		anime_id = getattr(args, 'anime_id')
+		dubbing = getattr(args, 'dubbing')
+		player = getattr(args, 'player')
+		metadata = getattr(args, 'metadata')
+		start_episode = getattr(args, 'start_episode')
+		end_episode = getattr(args, 'end_episode')
+
+		self._yudow.load_anime(
+			anime_id=anime_id,
+			metadata=metadata,
+		)
+		self._yudow.init_download()
+		if metadata:
+			self._yudow.download_metadata()
+		self._yudow.download_anime(
+			dubbing=dubbing,
+			player=player,
+			start_episode=start_episode,
+			end_episode=end_episode,
+		)
 
 
 	def config_argparse(

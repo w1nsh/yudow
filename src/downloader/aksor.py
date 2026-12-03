@@ -19,8 +19,10 @@ class AksorDownloader:
 	def __init__(
 		self,
 		odir: Path,
+		file_extension: str,
 	) -> None:
 		self._odir = odir
+		self._file_extension = file_extension
 
 
 	def download(
@@ -30,7 +32,7 @@ class AksorDownloader:
 		extension: str,
 	) -> None:
 		mpd_url = self._get_mpd_url(ep_url)
-		full_out_path = str(self._odir / f'{filename}.{extension}')
+		full_out_path = str(self._odir / f'{filename}.{self._file_extension}')
 		ydl_opts = {
 			"format": "bestvideo+bestaudio/best",
 			"outtmpl": full_out_path,

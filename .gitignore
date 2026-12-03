@@ -1,5 +1,8 @@
 responses/*
 !responses/.gitkeep
 
+downloaded/*
+!downloaded/.gitkeep
+
 __pycache__/
 tests/

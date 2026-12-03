@@ -1,7 +1,7 @@
 output_dir = "C:/Users/anton/OneDrive/Desktop/YuDow/downloaded"
 
 [templates]
-episodes = "ep{episode_number}"
-dubbings = "avaliable dubbings: {anime_title}"
-metadata = "{anime_title}"
-dir = "{anime_title}"
+episodes = "ep{EPISODE_NUMBER}"
+dubbings = "avaliable dubbings: {ANIME_TITLE}"
+metadata = "{ANIME_TITLE}"
+dir = "{ANIME_TITLE}"

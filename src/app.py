@@ -9,6 +9,7 @@ from src.yummy.response.filenames import ResponseFilenames
 
 from src.yummy.dubbing_stats import DubbingStats
 
+from src.yummy.md_format import metadata as metadata_format
 from src.downloader.aksor import AksorDownloader
 
 
@@ -133,6 +134,10 @@ class YuDow:
 			odir=self._odir,
 			file_extension=self._file_extension,
 		)
+		if not start_episode:
+			start_episode = self._anime_data[0].number
+		if not end_episode:
+			end_episode = self._anime_data[-1].number
 		range_started = False
 		range_ended = False
 		for ep in self._anime_data:
@@ -148,11 +153,12 @@ class YuDow:
 									anime_title=self._anime_metadata.title,
 									episode_number=ep.number,
 								)
-								ad.download(
-									ep_url=pl.url,
-									filename=filename,
-									extension=self._file_extension,
-								)
+								if 'aksor' in self._norm_str(pl.name):
+									ad.download(
+										ep_url=pl.url,
+										filename=filename,
+										extension=self._file_extension,
+									)
 			if range_ended:
 				break
 			if end_episode and end_episode == ep.number:
@@ -162,8 +168,20 @@ class YuDow:
 	def download_metadata(
 		self,
 	) -> None:
-		...
-
+		filename = self._replace_placeholder(
+			string=self._config.templates.metadata,
+			anime_title=self._anime_metadata.title,
+		)
+		metadata = metadata_format(
+			anime_metadata=self._anime_metadata
+		)
+		filepath = self._odir / f'{filename}.md'
+		filepath.write_text(
+			metadata,
+			encoding=self._encoding,
+		)
+		
+		
 
 	def init_download(
 		self,

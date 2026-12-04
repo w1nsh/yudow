@@ -20,3 +20,4 @@ class AnimeMetadata:
 	min_age: str
 	poster_url: str
 	anime_seasons: list[SeasonMetadata]
+	season: int

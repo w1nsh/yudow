@@ -113,6 +113,7 @@ class ResponseParser:
 		year_season = json_data['season']
 		min_age = json_data['min_age']['title_long']
 		poster_url = json_data['poster']['fullsize']
+		season = 1
 
 		genres = []
 		for genre in json_data['genres']:
@@ -120,10 +121,12 @@ class ResponseParser:
 
 		anime_seasons = []
 		for anime_season in json_data['viewing_order']:
+			if anime_season['title'] == title:
+				season += anime_season['data']['index']
 			anime_seasons.append(
 				SeasonMetadata(
 					title=anime_season['title'],
-					anime_season=anime_season['data']['index'],
+					anime_season=anime_season['data']['index'] + 1,
 					anime_id=anime_season['anime_id'],
 					description=anime_season['description'],
 					type=anime_season['type']['name'],
@@ -150,6 +153,7 @@ class ResponseParser:
 			min_age=min_age,
 			poster_url=poster_url,
 			anime_seasons=anime_seasons,
+			season=season,
 		)
 
 

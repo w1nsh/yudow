@@ -3,6 +3,8 @@ from pathlib import Path
 
 from src.app import YuDow
 
+from src.cli.display import CliDiplayer
+
 
 class CliApp:
 	def __init__(
@@ -19,6 +21,7 @@ class CliApp:
 			file_extension=self._file_extension,
 			encoding=self._encoding,
 		)
+		self._cd = CliDiplayer()
 	
 
 	def search_argparse(
@@ -40,7 +43,12 @@ class CliApp:
 		self,
 		args: argparse.Namespace,
 	) -> None:
-		...
+		anime_id = getattr(args, 'anime_id')
+		need_save = getattr(args, 'save')
+		self._yudow.load_dubbings_stats(
+			anime_id=anime_id,
+		)
+		
 
 
 	def download_argparse(
@@ -73,7 +81,69 @@ class CliApp:
 		self,
 		args: argparse.Namespace,
 	) -> None:
-		...
+		default_config = self._yudow.get_config()
+		need_print = getattr(
+			args,
+			'print',
+		)
+		output_dir = getattr(
+			args,
+			'output_path',
+			None,
+		)
+		if not output_dir:
+			output_dir = default_config.output_dir
+		
+		templates_episodes = getattr(
+			args,
+			'episodes_template',
+			None,
+		)
+		if not templates_episodes:
+			templates_episodes = default_config.templates.episodes
+		
+		templates_metadata = getattr(
+			args,
+			'metadata_template',
+			None,
+		)
+		if not templates_metadata:
+			templates_metadata = default_config.templates.metadata
+
+		templates_dirs = getattr(
+			args,
+			'dirs_template',
+			None,
+		)
+		if not templates_dirs:
+			templates_dirs = default_config.templates.dirs
+
+		templates_dubbings = getattr(
+			args,
+			'dubbings_template',
+			None,
+		)
+		if not templates_dubbings:
+			templates_dubbings = default_config.templates.dubbings
+
+		self._yudow.update_config(
+			output_dir=output_dir,
+			templates_episodes=templates_episodes,
+			templates_metadata=templates_metadata,
+			templates_dubbings=templates_dubbings,
+			templates_dirs=templates_dirs,
+		)
+		self._yudow.write_config()
+		
+		# display logic.
+		if need_print:
+			self._cd.display_config(
+				output_dir=str(output_dir),
+				templates_episodes=templates_episodes,
+				templates_metadata=templates_metadata,
+				templates_dubbings=templates_dubbings,
+				templates_dirs=templates_dirs,
+			)
 
 
 	def setup(
@@ -175,6 +245,12 @@ class CliApp:
 
 		# config args
 		parser_config.add_argument(
+			'-p',
+			'--print',
+			action='store_true',
+			help='print help',
+		)
+		parser_config.add_argument(
 			'-op',
 			'--output_path',
 			type=Path,
@@ -182,7 +258,7 @@ class CliApp:
 		)
 		parser_config.add_argument(
 			'-et',
-			'--episode_template',
+			'--episodes_template',
 			type=str,
 			help='episode template help',
 		)
@@ -194,15 +270,15 @@ class CliApp:
 		)
 		parser_config.add_argument(
 			'-dt',
-			'--dir_template',
+			'--dirs_template',
 			type=str,
 			help='dir template help',
 		)
 		parser_config.add_argument(
 			'-dbt',
-			'--dubbing_template',
+			'--dubbings_template',
 			type=str,
-			help='dubbing template help',
+			help='dubbings template help',
 		)
 
 
@@ -213,4 +289,3 @@ class CliApp:
 		# argument parsing
 		args = self.parser.parse_args()
 		args.handler(args)
-		print(args)

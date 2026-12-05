@@ -2,6 +2,7 @@ from pathlib import Path
 
 from src.config.parser import ConfigParser
 from src.config.writer import ConfigWriter
+from src.config.main import Config, TemplatesConfig
 
 from src.yummy.parser import YummyParser
 from src.yummy.response.parser import ResponseParser
@@ -181,13 +182,46 @@ class YuDow:
 			encoding=self._encoding,
 		)
 		
-		
 
 	def init_download(
 		self,
 	) -> None:
 		self._odir = self._config.output_dir / self._anime_metadata.title
 		self._odir.mkdir(parents=True, exist_ok=True)
+
+
+	def get_config(
+		self,
+	) -> Config:
+		return self._config
+
+
+	def update_config(
+		self,
+		output_dir: Path,
+		templates_episodes: str,
+		templates_metadata: str,
+		templates_dubbings: str,
+		templates_dirs: str,
+	) ->  None:
+		self._config = Config(
+			output_dir=output_dir,
+			templates=TemplatesConfig(
+				episodes=templates_episodes,
+				metadata=templates_metadata,
+				dubbings=templates_dubbings,
+				dirs=templates_dirs,
+			)
+		)
+
+
+	def write_config(
+		self,
+	) -> None:
+		self._cw.write(
+			config=self._config,
+			filename=self.CONFIG_FILENAME,
+		)
 
 
 	def _norm_str(

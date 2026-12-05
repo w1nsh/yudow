@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from src.cli import CliApp
+from src.cli.main import CliApp
 
 
 BASE_DIR = Path(__file__).parent

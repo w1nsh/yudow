@@ -35,14 +35,13 @@ class ConfigParser:
 		templates_episodes = templates.get('episodes', 'ep{EPISODE_NUMBER} - {QUALITY}')
 		templates_dubbings = templates.get('dubbings', 'avaliable dubbings: {ANIME_TITLE}')
 		templates_metadata = templates.get('metadata', '{ANIME_TITLE}')
-		templates_dir = templates.get('dir', '{ANIME_TITLE}')
-		
+		templates_dirs = templates.get('dirs', '{ANIME_TITLE}')
 		return Config(
 			output_dir=output_dir,
 			templates=TemplatesConfig(
 				episodes=templates_episodes,
 				metadata=templates_metadata,
 				dubbings=templates_dubbings,
-				dir=templates_dir,
+				dirs=templates_dirs,
 			),
 		)

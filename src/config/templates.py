@@ -6,4 +6,4 @@ class TemplatesConfig:
 	episodes: str
 	metadata: str
 	dubbings: str
-	dir: str
+	dirs: str

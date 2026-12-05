@@ -20,11 +20,11 @@ class ConfigWriter:
 	) -> None:
 		config_toml = (
 			f'output_dir = \"{config.output_dir}\"\n'
-			'[templates]'
+			'[templates]\n'
 			f'episodes = \"{config.templates.episodes}\"\n'
 			f'dubbings = \"{config.templates.dubbings}\"\n'
 			f'metadata = \"{config.templates.metadata}\"\n'
-			f'dir = \"{config.templates.dir}\"\n'
+			f'dirs = \"{config.templates.dirs}\"\n'
 		)
 		(self._cdir / filename).write_text(
 			data=config_toml,

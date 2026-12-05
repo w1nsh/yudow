@@ -16,3 +16,13 @@ class CliDiplayer:
 			f'		dubbings: {templates_dubbings}\n'
 			f'		dirs: {templates_dirs}'
 		)
+
+
+	def display_dubbings(
+		self,
+		dubbings: list[str]
+	) -> None:
+		res = ''
+		for dubbing in dubbings:
+			res += f'"{dubbing}", '
+		print(res[:-2])

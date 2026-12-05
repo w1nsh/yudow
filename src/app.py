@@ -11,6 +11,8 @@ from src.yummy.response.filenames import ResponseFilenames
 from src.yummy.dubbing_stats import DubbingStats
 
 from src.yummy.md_format import metadata as metadata_format
+from src.yummy.md_format import dubbings as dubbings_format
+
 from src.downloader.aksor import AksorDownloader
 
 
@@ -95,20 +97,20 @@ class YuDow:
 	def load_dubbings_stats(
 		self,
 		anime_id: int | None = None,
-	) -> list[DubbingStats]:
+	) -> None:
 		if anime_id:
 			self.load_anime(
 				anime_id=anime_id,
 				metadata=False,
 			)
-		dubbing_stats = []
+		self._dubbings_stats = []
 		for ep_data in self._anime_data:
 			for dub_data in ep_data.dubbings:
 				views = 0
 				for player_data in dub_data.players:
 					views += player_data.views
-				if dub_data.name not in [dubbing.name for dubbing in dubbing_stats]:
-					dubbing_stats.append(
+				if dub_data.name not in [dubbing.name for dubbing in self._dubbings_stats]:
+					self._dubbings_stats.append(
 						DubbingStats(
 							name=dub_data.name,
 							views=views,
@@ -116,12 +118,11 @@ class YuDow:
 						)
 					)
 				else:
-					for dubbing in dubbing_stats:
+					for dubbing in self._dubbings_stats:
 						if dubbing.name == dub_data.name:
 							dubbing.views += views
 							dubbing.episode_list[ep_data.number] = True
 							break
-		return dubbing_stats
 
 
 	def download_anime(
@@ -182,6 +183,24 @@ class YuDow:
 			encoding=self._encoding,
 		)
 		
+
+	def save_dubbings_stats(
+		self,
+	) -> None:
+		filename = self._replace_placeholder(
+			string=self._config.templates.dubbings,
+			anime_title=self._anime_metadata.title,
+		)
+		dubbings = dubbings_format(
+			anime_data=self._anime_data,
+			dubbings_stats=self._dubbings_stats,
+		)
+		filepath = self._odir / f'{filename}.md'
+		filepath.write_text(
+			dubbings,
+			encoding=self._encoding,
+		)
+
 
 	def init_download(
 		self,

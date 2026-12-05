@@ -1,4 +1,16 @@
 from src.yummy.anime_metadata import AnimeMetadata, SeasonMetadata
+from src.yummy.dubbing_stats import DubbingStats
+from src.yummy.episode_data import EpisodeData
+
+def dubbings(
+	anime_data: list[EpisodeData],
+	dubbings_stats: list[DubbingStats],
+) -> str:
+	dubbings = (
+		f'Available episodes: {_available_eps(anime_data)}\n\n\n'
+		f'{_dubbings_stats(dubbings_stats)}'
+	)
+	return dubbings
 
 
 def metadata(
@@ -22,6 +34,46 @@ def metadata(
 		f'**Seasons:**\n{_seasons(anime_metadata.anime_seasons)}'
 	)
 	return metadata
+
+
+def _dubbings_stats(
+	dubbings_stats: list[DubbingStats],
+) -> str:
+	dubbings_str = ''
+	for dubbing in dubbings_stats:
+		dubbings_str += (
+			f'"{_dubbing_name(dubbing)}"\n'
+			f'    - Unvailadble episodes: {_unavailable_pl_eps(dubbing)}\n'
+			f'    - Views: {dubbing.views}\n\n'
+		)
+	return dubbings_str
+
+
+def _dubbing_name(
+	dubbing_stats: DubbingStats,
+) -> str:
+	return dubbing_stats.name.capitalize()
+
+
+def _unavailable_pl_eps(
+	dubbing_stats: DubbingStats,
+) -> str:
+	upe = ''
+	for ep, is_avaliable in dubbing_stats.episode_list.items():
+		if not is_avaliable:
+			upe += f'{ep}, '
+	return upe[:-2]
+	
+	
+
+
+def _available_eps(
+	anime_data: list[EpisodeData],
+) -> str:
+	se_str = anime_data[0].number
+	se_str += ' - '
+	se_str += anime_data[-1].number
+	return se_str
 
 
 def _seasons(

@@ -45,10 +45,22 @@ class CliApp:
 	) -> None:
 		anime_id = getattr(args, 'anime_id')
 		need_save = getattr(args, 'save')
-		self._yudow.load_dubbings_stats(
+		need_print = getattr(args, 'print')
+		self._yudow.load_anime(
 			anime_id=anime_id,
+			metadata=True,
 		)
-		
+		self._yudow.load_dubbings_stats()
+		if need_save:
+			self._yudow.init_download()
+			self._yudow.save_dubbings_stats()
+
+		# display logic
+		if need_print:
+			dubbings = [dub.name for dub in self._yudow._dubbings_stats]
+			self._cd.display_dubbings(
+				dubbings=dubbings,
+			)
 
 
 	def download_argparse(
@@ -135,7 +147,7 @@ class CliApp:
 		)
 		self._yudow.write_config()
 		
-		# display logic.
+		# display logic
 		if need_print:
 			self._cd.display_config(
 				output_dir=str(output_dir),
@@ -150,13 +162,13 @@ class CliApp:
 		self,
 	) -> None:	
 		# init parsers
-		self.parser = argparse.ArgumentParser(prog='YuDow.')
+		self.parser = argparse.ArgumentParser(prog='YuDow')
 		subparsers = self.parser.add_subparsers(
 			title='Commands',
-			description='Avaliable commands',
+			description='Available commands',
 			dest='command',
 			required=True,
-			help='Avaliable commands',
+			help='Available commands',
 		)
 		parser_search = subparsers.add_parser(
 			'search',
@@ -206,6 +218,12 @@ class CliApp:
 			'--save',
 			action='store_true',
 			help='save help',
+		)
+		parser_dubbings.add_argument(
+			'-p',
+			'--print',
+			action='store_true',
+			help='print help',
 		)
 
 		# download args

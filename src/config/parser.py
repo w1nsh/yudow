@@ -32,8 +32,8 @@ class ConfigParser:
 		
 		output_dir = Path(config_toml.get('output_dir', str(self._base_odir)))
 		templates = config_toml.get('templates', dict())
-		templates_episodes = templates.get('episodes', 'ep{EPISODE_NUMBER} - {QUALITY}')
-		templates_dubbings = templates.get('dubbings', 'avaliable dubbings: {ANIME_TITLE}')
+		templates_episodes = templates.get('episodes', 'ep{EPISODE_NUMBER}')
+		templates_dubbings = templates.get('dubbings', 'available dubbings - {ANIME_TITLE}')
 		templates_metadata = templates.get('metadata', '{ANIME_TITLE}')
 		templates_dirs = templates.get('dirs', '{ANIME_TITLE}')
 		return Config(

@@ -1,4 +1,4 @@
-output_dir = "C:\Users\anton\onedrive\desktop\yudow\downloaded"
+output_dir = "C:\w1nsh\downloaded"
 [templates]
 episodes = "ep{EPISODE_NUMBER}"
 dubbings = "available dubbings - {ANIME_TITLE}"

@@ -2,7 +2,7 @@
 
 ---
 
-![yudow banner](yudow.jpg)
+![yudow banner](yudow_banner.jpg)
 
-# YuDow.
+# ![yudow icon](yudow.ico) yudow.
 In process... But russian README.md is completed.

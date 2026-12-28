@@ -2,7 +2,7 @@
 
 ---
 
-![yudow баннер](yudow_banner.jpg)
+![yudow баннер](imgs/yudow_banner.jpg)
 
 **Основные разделы:**
 - [О проекте](README.ru.md#о-проекте)
@@ -10,7 +10,7 @@
 - [Установка](README.ru.md#установка)
 
 
-# ![yudow иконка](yudow.ico) yudow.
+# ![yudow иконка](imgs/yudow.ico) yudow.
 ## О проекте
 Если кратко, **yudow** - консольная утилита для скачивания аниме с [YummyAnime](https://en.yummyani.me). А подробно.. Даже не знаю, как толком и обьяснить, в общем - читайте.
 

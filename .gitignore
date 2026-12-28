@@ -11,3 +11,5 @@ build/
 release/
 yudow.spec
 yudow.exe
+
+config.toml

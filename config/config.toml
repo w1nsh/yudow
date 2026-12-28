@@ -1,6 +1,0 @@
-output_dir = ""
-[templates]
-episodes = "ep{EPISODE_NUMBER}"
-dubbings = "available dubbings - {ANIME_TITLE}"
-metadata = "{ANIME_TITLE}"
-dirs = "{ANIME_TITLE}"

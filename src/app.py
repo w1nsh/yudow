@@ -150,17 +150,20 @@ class YuDow:
 					if self._norm_str(dub.name) == self._norm_str(dubbing):
 						for pl in dub.players:
 							if self._norm_str(pl.name) == self._norm_str(player):
-								filename = self._replace_placeholder(
-									string=self._config.templates.episodes,
-									anime_title=self._anime_metadata.title,
-									episode_number=ep.number,
-								)
-								if 'aksor' in self._norm_str(pl.name):
-									ad.download(
-										ep_url=pl.url,
-										filename=filename,
-										extension=self._file_extension,
+								try: # обработка отсутствия anime_title, из-за отсутствия self._anime_metadata
+									filename = self._replace_placeholder(
+										string=self._config.templates.episodes,
+										anime_title=self._anime_metadata.title,
+										episode_number=ep.number,
 									)
+									if 'aksor' in self._norm_str(pl.name):
+										ad.download(
+											ep_url=pl.url,
+											filename=filename,
+											extension=self._file_extension,
+										)
+								except Exception as e:
+									print('Please, use -m flag with your last response.')
 			if range_ended:
 				break
 			if end_episode and end_episode == ep.number:
@@ -256,13 +259,51 @@ class YuDow:
 		anime_title: str | None = None,
 		episode_number: str | None = None,
 	) -> str:
-		# обработка случая когда при вызове из download_anime() аниме тайтла нема, то есть метадата не загружена -> указать на необходимость флага -m
+		WINDOWS_LOCKED_SYMBOLS = [
+			'\\',
+			'/',
+			':',
+			'?',
+			'<',
+			'>',
+			'|',
+		]
+		CHAR = ' '
 		for placeholder in self.PLACEHOLDERS:
 			match placeholder:
 				case '{ANIME_TITLE}':
 					if anime_title:
 						string = string.replace(placeholder, anime_title)
+						wls_indexes = self._find_chars(
+							string=string,
+							chars=WINDOWS_LOCKED_SYMBOLS,
+						)
+						string = self._change_chars(
+							string=string,
+							indexes=wls_indexes,
+							char=CHAR,
+						)
 				case '{EPISODE_NUMBER}':
 					if episode_number:
 						string = string.replace(placeholder, episode_number)
 		return string
+
+
+	def _find_chars(
+		self,
+		string: str,
+		chars: list[str],
+	) -> list[int]:
+		return [i for i, letter in enumerate(string) if letter in chars]
+
+
+	def _change_chars(
+		self,
+		string: str,
+		indexes: list[int],
+		char: str,
+	) -> str:
+		for i in indexes:
+			string = string[:i] + char + string[i+1:]
+		return string
+	

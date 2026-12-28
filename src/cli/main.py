@@ -162,7 +162,7 @@ class CliApp:
 		self,
 	) -> None:	
 		# init parsers
-		self.parser = argparse.ArgumentParser(prog='YuDow')
+		self.parser = argparse.ArgumentParser(prog='yudow')
 		subparsers = self.parser.add_subparsers(
 			title='Commands',
 			description='Available commands',
@@ -176,7 +176,7 @@ class CliApp:
 		)
 		parser_dubbings = subparsers.add_parser(
 			'dubbings',
-			help='Get anime dubbings list',
+			help='Get anime dubbing list',
 		)
 		parser_download = subparsers.add_parser(
 			'download',
@@ -197,68 +197,68 @@ class CliApp:
 		parser_search.add_argument(
 			'query',
 			type=str,
-			help='query help',
+			help='Anime name for search him id',
 		)
 		parser_search.add_argument(
 			'-l',
 			'--limit',
 			type=int,
 			default=5,
-			help='limit help',
+			help='Set count of returned results',
 		)
 
 		# dubbings args
 		parser_dubbings.add_argument(
 			'anime_id',
 			type=int,
-			help='anime_id help',
+			help='Anime id to get him dubbing list',
 		)
 		parser_dubbings.add_argument(
 			'-s',
 			'--save',
 			action='store_true',
-			help='save help',
+			help='Set need for save status. On usage - true',
 		)
 		parser_dubbings.add_argument(
 			'-p',
 			'--print',
 			action='store_true',
-			help='print help',
+			help='Set need for print dubbing list status. On usage - true',
 		)
 
 		# download args
 		parser_download.add_argument(
 			'anime_id',
 			type=int,
-			help='anime_id help',
+			help='Anime id to download',
 		)
 		parser_download.add_argument(
 			'dubbing',
 			type=str,
-			help='dubbing help',
+			help='Dubbing name from dubbing list in which anime will be downloaded',
 		)
 		parser_download.add_argument(
 			'player',
 			type=str,
-			help='player help',
+			help='Player name from which anime will be downloaded (now only "Плеер Aksor")',
 		)
 		parser_download.add_argument(
 			'-m',
 			'--metadata',
 			action='store_true',
-			help='metadata help',
+			help='Set need for save anime metadata status. On usage - true',
 		)
 		parser_download.add_argument(
 			'-se',
 			'--start_episode',
 			type=str,
-			help='start episode help',
+			help='Set episode by which start download. Inclusive',
 		)
 		parser_download.add_argument(
 			'-ee',
 			'--end_episode',
 			type=str,
-			help='end episode help',
+			help='Set episode by which end download. Inclusive',
 		)
 
 		# config args
@@ -266,37 +266,37 @@ class CliApp:
 			'-p',
 			'--print',
 			action='store_true',
-			help='print help',
+			help='Set need for print application configuration status. On usage - true',
 		)
 		parser_config.add_argument(
 			'-op',
 			'--output_path',
 			type=Path,
-			help='output path help',
+			help='Change output_path parameter in config',
 		)
 		parser_config.add_argument(
 			'-et',
 			'--episodes_template',
 			type=str,
-			help='episode template help',
+			help='Change episodes (episodes name template) parameter in config',
 		)
 		parser_config.add_argument(
 			'-mt',
 			'--metadata_template',
 			type=str,
-			help='metadata template help',
+			help='Change metadata (metadata name template) parameter in config',
 		)
 		parser_config.add_argument(
 			'-dt',
 			'--dirs_template',
 			type=str,
-			help='dir template help',
+			help='Change dirs (dirs name template) parameter in config',
 		)
 		parser_config.add_argument(
 			'-dbt',
 			'--dubbings_template',
 			type=str,
-			help='dubbings template help',
+			help='Change dubbings (dubbings name template) parameter in config',
 		)
 
 

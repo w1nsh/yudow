@@ -6,3 +6,8 @@ downloaded/*
 
 __pycache__/
 tests/
+
+build/
+release/
+yudow.spec
+yudow.exe

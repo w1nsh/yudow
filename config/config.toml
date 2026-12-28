@@ -1,4 +1,4 @@
-output_dir = "C:\w1nsh\downloaded"
+output_dir = ""
 [templates]
 episodes = "ep{EPISODE_NUMBER}"
 dubbings = "available dubbings - {ANIME_TITLE}"

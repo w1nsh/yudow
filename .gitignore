@@ -12,4 +12,5 @@ release/
 yudow.spec
 yudow.exe
 
-config.toml
+config/*
+!config/.gitkeep

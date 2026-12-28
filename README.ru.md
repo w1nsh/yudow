@@ -4,7 +4,7 @@
 
 ---
 
-![yudow баннер](yudow.jpg)
+![yudow баннер](yudow_banner.jpg)
 
 **Основные разделы:**
 - [О проекте](README.ru.md#о-проекте)

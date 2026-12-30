@@ -38,14 +38,14 @@ class ResponseParser:
 		return animes
 
 
-	def load_anime_data(
+	def load_anime_download_data(
 		self,
 		filename: str,
 	) -> list[EpisodeData]:
 		json_data = self._read_json(
 			file=self._rdir / f'{filename}.json',
 		)
-		anime_data: list[EpisodeData] = []
+		anime_download_data: list[EpisodeData] = []
 
 		for video in json_data['response']['videos']:
 			number = video['number']
@@ -54,7 +54,7 @@ class ResponseParser:
 			views = video['views']
 			player_url = video['iframe_url']
 
-			for ep_data in anime_data:
+			for ep_data in anime_download_data:
 				if ep_data.number == number:
 					ep_player = PlayerData(
 						name=player,
@@ -88,9 +88,9 @@ class ResponseParser:
 					number=number,
 					dubbings=[ep_dub,],
 				)
-				anime_data.append(ep)
+				anime_download_data.append(ep)
 
-		return anime_data
+		return anime_download_data
 
 
 	def load_anime_metadata(

@@ -21,15 +21,15 @@ class ConfigParser:
 		self,
 		filename: str,
 	) -> Config:
-		try:
+		config_path = self._cdir / filename
+		if config_path.exists():
 			config_toml = tomllib.loads(
-				(self._cdir / filename).read_text(
+				config_path.read_text(
 					encoding=self._encoding,
 				)
 			)
-		except Exception:
+		else:
 			config_toml = dict()
-		
 		output_dir = Path(config_toml.get('output_dir', str(self._base_odir)))
 		templates = config_toml.get('templates', dict())
 		templates_episodes = templates.get('episodes', 'ep{EPISODE_NUMBER}')

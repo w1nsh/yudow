@@ -3,11 +3,11 @@ from src.yummy.dubbing_stats import DubbingStats
 from src.yummy.episode_data import EpisodeData
 
 def dubbings(
-	anime_data: list[EpisodeData],
+	anime_download_data: list[EpisodeData],
 	dubbings_stats: list[DubbingStats],
 ) -> str:
 	dubbings = (
-		f'Available episodes: {_available_eps(anime_data)}\n\n\n'
+		f'Available episodes: {_available_eps(anime_download_data)}\n\n\n'
 		f'{_dubbings_stats(dubbings_stats)}'
 	)
 	return dubbings
@@ -43,7 +43,7 @@ def _dubbings_stats(
 	for dubbing in dubbings_stats:
 		dubbings_str += (
 			f'"{_dubbing_name(dubbing)}"\n'
-			f'    - Unvailadble episodes: {_unavailable_pl_eps(dubbing)}\n'
+			f'    - Unvailable episodes: {_unavailable_pl_eps(dubbing)}\n'
 			f'    - Views: {dubbing.views}\n\n'
 		)
 	return dubbings_str
@@ -68,11 +68,11 @@ def _unavailable_pl_eps(
 
 
 def _available_eps(
-	anime_data: list[EpisodeData],
+	anime_download_data: list[EpisodeData],
 ) -> str:
-	se_str = anime_data[0].number
+	se_str = anime_download_data[0].number
 	se_str += ' - '
-	se_str += anime_data[-1].number
+	se_str += anime_download_data[-1].number
 	return se_str
 
 

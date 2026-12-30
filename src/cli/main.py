@@ -78,7 +78,8 @@ class CliApp:
 			anime_id=anime_id,
 			metadata=metadata,
 		)
-		self._yudow.init_download()
+		if self._yudow.init_download() is None:
+			return
 		if metadata:
 			self._yudow.download_metadata()
 		self._yudow.download_anime(
@@ -100,7 +101,7 @@ class CliApp:
 		)
 		output_dir = getattr(
 			args,
-			'output_path',
+			'output_dir',
 			None,
 		)
 		if not output_dir:
@@ -269,8 +270,8 @@ class CliApp:
 			help='Set need for print application configuration status. On usage - true',
 		)
 		parser_config.add_argument(
-			'-op',
-			'--output_path',
+			'-od',
+			'--output_dir',
 			type=Path,
 			help='Change output_path parameter in config',
 		)

@@ -89,7 +89,7 @@ class YuDow:
 			self._anime_metadata = self._yrp.load_anime_metadata(
 				filename=method.value,
 			)
-		self._anime_data = self._yrp.load_anime_data(
+		self._anime_download_data = self._yrp.load_anime_download_data(
 			filename=method.value,
 		)
 
@@ -104,7 +104,7 @@ class YuDow:
 				metadata=False,
 			)
 		self._dubbings_stats = []
-		for ep_data in self._anime_data:
+		for ep_data in self._anime_download_data:
 			for dub_data in ep_data.dubbings:
 				views = 0
 				for player_data in dub_data.players:
@@ -137,12 +137,12 @@ class YuDow:
 			file_extension=self._file_extension,
 		)
 		if not start_episode:
-			start_episode = self._anime_data[0].number
+			start_episode = self._anime_download_data[0].number
 		if not end_episode:
-			end_episode = self._anime_data[-1].number
+			end_episode = self._anime_download_data[-1].number
 		range_started = False
 		range_ended = False
-		for ep in self._anime_data:
+		for ep in self._anime_download_data:
 			if start_episode and start_episode == ep.number:
 				range_started = True
 			if range_started and not range_ended:
@@ -162,8 +162,9 @@ class YuDow:
 											filename=filename,
 											extension=self._file_extension,
 										)
-								except Exception as e:
+								except AttributeError:
 									print('Please, use -m flag with your last response.')
+									return
 			if range_ended:
 				break
 			if end_episode and end_episode == ep.number:
@@ -195,7 +196,7 @@ class YuDow:
 			anime_title=self._anime_metadata.title,
 		)
 		dubbings = dubbings_format(
-			anime_data=self._anime_data,
+			anime_download_data=self._anime_download_data,
 			dubbings_stats=self._dubbings_stats,
 		)
 		filepath = self._odir / f'{filename}.md'
@@ -213,8 +214,9 @@ class YuDow:
 				string=self._config.templates.dirs,
 				anime_title=self._anime_metadata.title,
 			)
-		except Exception as e:
+		except AttributeError:
 			print('Please, use -m flag with your last response.')
+			return
 		self._odir = self._config.output_dir / anime_dir_name
 		self._odir.mkdir(parents=True, exist_ok=True)
 

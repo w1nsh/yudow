@@ -78,7 +78,7 @@ class CliApp:
 			anime_id=anime_id,
 			metadata=metadata,
 		)
-		if self._yudow.init_download() is None:
+		if not self._yudow.init_download(): # AttributeError
 			return
 		if metadata:
 			self._yudow.download_metadata()

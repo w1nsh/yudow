@@ -29,14 +29,13 @@ class AksorDownloader:
 		self,
 		ep_url: str,
 		filename: str,
-		extension: str,
 	) -> None:
 		mpd_url = self._get_mpd_url(ep_url)
 		full_out_path = str(self._odir / f'{filename}.{self._file_extension}')
 		ydl_opts = {
 			"format": "bestvideo+bestaudio/best",
 			"outtmpl": full_out_path,
-			"merge_output_format": extension,
+			"merge_output_format": self._file_extension,
 			"http_headers": {
 				"Origin": "https://player.aksor.tv",
 				"Referer": "https://player.aksor.tv/",

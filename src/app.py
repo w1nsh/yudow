@@ -131,7 +131,7 @@ class YuDow:
 		player: str,
 		start_episode: str | None = None,
 		end_episode: str | None = None,
-	) -> None:
+	) -> bool: # completed or no
 		ad = AksorDownloader(
 			odir=self._odir,
 			file_extension=self._file_extension,
@@ -155,20 +155,20 @@ class YuDow:
 										string=self._config.templates.episodes,
 										anime_title=self._anime_metadata.title,
 										episode_number=ep.number,
-									)
-									if 'aksor' in self._norm_str(pl.name):
-										ad.download(
-											ep_url=pl.url,
-											filename=filename,
-											extension=self._file_extension,
-										)
+								)
 								except AttributeError:
 									print('Please, use -m flag with your last response.')
-									return
+									return False
+								if 'aksor' in self._norm_str(pl.name):
+									ad.download(
+										ep_url=pl.url,
+										filename=filename,
+									)
 			if range_ended:
 				break
 			if end_episode and end_episode == ep.number:
 				range_ended = True
+		return True
 
 
 	def download_metadata(
@@ -208,7 +208,7 @@ class YuDow:
 
 	def init_download(
 		self,
-	) -> None:
+	) -> bool: # completed or no
 		try: # обработка отсутствия anime_title, из-за отсутствия self._anime_metadata
 			anime_dir_name = self._replace_placeholder(
 				string=self._config.templates.dirs,
@@ -216,9 +216,10 @@ class YuDow:
 			)
 		except AttributeError:
 			print('Please, use -m flag with your last response.')
-			return
+			return False
 		self._odir = self._config.output_dir / anime_dir_name
 		self._odir.mkdir(parents=True, exist_ok=True)
+		return True
 
 
 	def get_config(

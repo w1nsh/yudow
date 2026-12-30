@@ -208,7 +208,14 @@ class YuDow:
 	def init_download(
 		self,
 	) -> None:
-		self._odir = self._config.output_dir / self._anime_metadata.title
+		try: # обработка отсутствия anime_title, из-за отсутствия self._anime_metadata
+			anime_dir_name = self._replace_placeholder(
+				string=self._config.templates.dirs,
+				anime_title=self._anime_metadata.title,
+			)
+		except Exception as e:
+			print('Please, use -m flag with your last response.')
+		self._odir = self._config.output_dir / anime_dir_name
 		self._odir.mkdir(parents=True, exist_ok=True)
 
 
